@@ -314,12 +314,11 @@ li{margin-bottom:6px}
 </article>
 </main>
 <script>
-// Mostra só o idioma escolhido (#en, #pt...) ou o do aparelho; se não for nenhum destes, inglês. Sem JavaScript, aparecem todos.
+// Abre em inglês, seja qual for o idioma do aparelho; os outros, só pelo link do topo ou pelo endereço (#pt, #es...). Sem JavaScript, aparecem todos.
 const linguas = ['en', 'pt', 'es', 'fr', 'de', 'it', 'id'], textos = {};
 for (const l of linguas) { textos[l] = document.getElementById(l); textos[l].removeAttribute('id'); }   // sem id, o navegador não pula a página ao trocar
 function mostra() {
-  const pedido = location.hash.slice(1), doAparelho = (navigator.languages || []).map(l => l.slice(0, 2)).find(l => linguas.includes(l));
-  const qual = linguas.includes(pedido) ? pedido : doAparelho || 'en';
+  const pedido = location.hash.slice(1), qual = linguas.includes(pedido) ? pedido : 'en';
   for (const l of linguas) {
     textos[l].hidden = l !== qual;
     const a = document.querySelector(`nav a[href="#${l}"]`);
